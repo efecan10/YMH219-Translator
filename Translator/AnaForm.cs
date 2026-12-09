@@ -32,8 +32,9 @@ public sealed class AnaForm : Form
         MinimumSize = new Size(760, 600);
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = Color.FromArgb(246, 248, 251);
-        kaynak.DataSource = Dil.ListeOlustur();
-        hedef.DataSource = Dil.ListeOlustur();
+        kaynak.Items.AddRange(Dil.ListeOlustur());
+        hedef.Items.AddRange(Dil.ListeOlustur());
+        kaynak.SelectedIndex = 0;
         hedef.SelectedIndex = 1;
         kaynak.AccessibleName = "Kaynak dil";
         hedef.AccessibleName = "Hedef dil";
